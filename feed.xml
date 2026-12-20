@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"
+     xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd"
+     xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>硬核哲学坐标系（全量私享版）</title>
+    <link>https://andreleee.github.io/philo-v3-feed/</link>
+    <atom:link href="https://andreleee.github.io/philo-v3-feed/feed.xml" rel="self" type="application/rss+xml" />
+    <language>zh-cn</language>
+    <description>零寒暄、零鸡汤、不降智的硬核哲学系统课全量版。完整收录五大承重柱（含认识论、形而上学与心灵、伦理与价值、政治哲学、语言与技术媒介）与关键节点融合内容，支持 Apple Podcasts 与 CarPlay 无缝连播。</description>
+    <itunes:author>Andre · 哲学体系 3.0</itunes:author>
+    <itunes:summary>哲学体系 3.0 全量私享播客源（含全部五大支柱，无删减）。</itunes:summary>
+    <itunes:owner>
+      <itunes:name>Andre</itunes:name>
+      <itunes:email>lihaihualhh@gmail.com</itunes:email>
+    </itunes:owner>
+    <itunes:image href="https://andreleee.github.io/philo-v3-feed/cover.jpg" />
+    <itunes:category text="Society &amp; Culture">
+      <itunes:category text="Philosophy" />
+    </itunes:category>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:block>yes</itunes:block>
+    <lastBuildDate>Mon, 21 Dec 2026 03:00:06 +0800</lastBuildDate>
+    <item>
+      <title>EP.01｜总纲导论：哲学的边界在哪？五大核心支柱与防过时思考法</title>
+      <description>本期坐标：总纲导论（第01期）｜防过时思考法与哲学的四条硬边界
+
+为什么不能像软件版本号一样，以为新哲学淘汰了旧哲学？哲学与经验科学、心理学、鸡汤和商业操作手册的四条边界到底划在哪里？没有粒子对撞机，哲学家凭什么靠思想实验、反思平衡和概念工程检验真理？
+
+【本期核心概念与提出者】
+1. 自然主义与方法论连续性｜威拉德·奎因
+2. “是与应当”鸿沟｜大卫·休谟
+3. 定位问题｜胡·普赖斯 / 弗兰克·杰克逊
+4. 反思平衡（窄/宽）｜纳尔逊·古德曼 / 约翰·罗尔斯
+5. 实验哲学与概念工程｜斯蒂芬·斯蒂奇 / 赫尔曼·卡佩伦
+
+---
+说明：本节目采用「人类知识架构策展 × 权威哲学文献核验 × AI 双人攻防演播」制作，聚焦零废话、高密度的当代哲学坐标建构。</description>
+      <itunes:summary>本期坐标：总纲导论（第01期）｜防过时思考法与哲学的四条硬边界
+
+为什么不能像软件版本号一样，以为新哲学淘汰了旧哲学？哲学与经验科学、心理学、鸡汤和商业操作手册的四条边界到底划在哪里？没有粒子对撞机，哲学家凭什么靠思想实验、反思平衡和概念工程检验真理？
+
+【本期核心概念与提出者】
+1. 自然主义与方法论连续性｜威拉德·奎因
+2. “是与应当”鸿沟｜大卫·休谟
+3. 定位问题｜胡·普赖斯 / 弗兰克·杰克逊
+4. 反思平衡（窄/宽）｜纳尔逊·古德曼 / 约翰·罗尔斯
+5. 实验哲学与概念工程｜斯蒂芬·斯蒂奇 / 赫尔曼·卡佩伦
+
+---
+说明：本节目采用「人类知识架构策展 × 权威哲学文献核验 × AI 双人攻防演播」制作，聚焦零废话、高密度的当代哲学坐标建构。</itunes:summary>
+      <enclosure url="https://github.com/Andreleee/philo-v3-feed/releases/download/audio-v3/2026-12-19_ep01.mp3" length="15869995" type="audio/mpeg" />
+      <guid isPermaLink="false">philo-v3-2026-12-19_ep01</guid>
+      <pubDate>Sat, 19 Dec 2026 19:30:00 +0800</pubDate>
+      <itunes:duration>22:02</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
+  </channel>
+</rss>
