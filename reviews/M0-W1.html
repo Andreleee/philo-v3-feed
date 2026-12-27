@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>M0-W1 第一周复盘 · 语言和推理的坑 | 哲学体系 4.0</title>
+  <style>
+    :root {
+      --bg: #FAF8F4;
+      --surface: #FFFFFF;
+      --surface-warm: #F3EFE7;
+      --ink: #1C1B19;
+      --ink-muted: #5C5852;
+      --ink-faint: #878178;
+      --line: #E5DFD3;
+      --accent: #9A3412;
+      --accent-soft: #F9EBE4;
+      --sage: #275347;
+      --sage-soft: #E8F1EE;
+      --radius: 12px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #151412;
+        --surface: #1E1C19;
+        --surface-warm: #272420;
+        --ink: #F2EDE4;
+        --ink-muted: #B8B0A4;
+        --ink-faint: #8A8277;
+        --line: #322E28;
+        --accent: #E07A52;
+        --accent-soft: #2E1F19;
+        --sage: #73B2A0;
+        --sage-soft: #1B2925;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      font-size: 16px;
+      line-height: 1.72;
+      letter-spacing: 0.01em;
+    }
+    .wrap {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 20px 18px 56px;
+    }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+    .topbar a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    header {
+      padding: 22px 0 18px;
+    }
+    .meta-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 3px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: 25px;
+      line-height: 1.32;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .arc-box {
+      background: var(--surface-warm);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+    }
+    .arc-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-faint);
+      margin-bottom: 4px;
+    }
+    .arc-q {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 600;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+    section {
+      margin-top: 30px;
+    }
+    h2 {
+      margin: 0 0 14px;
+      font-size: 18px;
+      line-height: 1.4;
+      font-weight: 700;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--line);
+    }
+    .rule-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .rule-item {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+    .rule-head {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 4px;
+    }
+    .rule-text {
+      margin: 0;
+      font-size: 15.5px;
+      line-height: 1.68;
+    }
+    .mantra {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      margin-bottom: 14px;
+      text-align: center;
+    }
+    .chain {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .step {
+      position: relative;
+      padding: 0 0 18px 26px;
+      border-left: 2px solid var(--line);
+      margin-left: 8px;
+    }
+    .step:last-child {
+      padding-bottom: 4px;
+      border-left-color: transparent;
+    }
+    .step-dot {
+      position: absolute;
+      left: -9px;
+      top: 4px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #FFF;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+    .step-code {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--ink-faint);
+      margin-left: 6px;
+    }
+    .step-desc {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .honest-note {
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: var(--surface-warm);
+      border-radius: 10px;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.65;
+    }
+    .scenario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .scenario {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .scenario-q {
+      margin: 0 0 10px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .scenario-steps {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+      line-height: 1.68;
+    }
+    .scenario-steps li + li {
+      margin-top: 6px;
+    }
+    .scenario-steps strong {
+      color: var(--ink);
+    }
+    .ep-table {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--line);
+    }
+    .ep-row {
+      padding: 12px 2px;
+      border-bottom: 1px solid var(--line);
+    }
+    .ep-top {
+      display: flex;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3px;
+    }
+    .ep-code {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-faint);
+      font-variant-numeric: tabular-nums;
+    }
+    .ep-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .backbone-tag {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--sage);
+      background: var(--sage-soft);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+    .ep-one {
+      margin: 0;
+      font-size: 14px;
+      color: var(--ink-muted);
+      line-height: 1.6;
+    }
+    .next-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .next-box p {
+      margin: 0 0 10px;
+      font-size: 14.5px;
+      color: var(--ink-muted);
+    }
+    .next-box p:last-child {
+      margin-bottom: 0;
+    }
+    .next-box strong {
+      color: var(--ink);
+    }
+    .menu-grid {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .menu-row {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 14px;
+      background: var(--surface-warm);
+      padding: 9px 12px;
+      border-radius: 8px;
+    }
+    .menu-key {
+      font-weight: 700;
+      color: var(--accent);
+      min-width: 18px;
+    }
+    .footer-nav {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 14px;
+    }
+    .btn-link {
+      display: inline-block;
+      background: var(--ink);
+      color: var(--bg);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 9px;
+      font-size: 14px;
+    }
+    .muted-small {
+      font-size: 12.5px;
+      color: var(--ink-faint);
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <span>哲学体系 4.0 · M0 第 1 周</span>
+      <a href="../map.html">28 周总地图 →</a>
+    </div>
+
+    <header>
+      <div class="meta-tag">M0-W1 已完成（7 / 7 期）</div>
+      <h1>语言和推理的坑：第一周带走手册</h1>
+      <div class="arc-box">
+        <div class="arc-label">本周死磕的唯一母问题</div>
+        <p class="arc-q">大家都在说中文、讲逻辑，为什么还是动不动掉进假共识、假严密和假问题里？</p>
+      </div>
+    </header>
+
+    <section>
+      <h2>本周带走的三条底线</h2>
+      <ul class="rule-list">
+        <li class="rule-item">
+          <div class="rule-head">底线一 · 先查词路和前提，再信顺耳推论</div>
+          <p class="rule-text">两拨聪明人签完字还能吵翻，往往是同一个词底下走了两套理解路径；推演再滴水不漏，只要藏在底下的前提不真，或者条件句里“全部”和“存在”的次序摆反了，结论照样荒谬。</p>
+        </li>
+        <li class="rule-item">
+          <div class="rule-head">底线二 · 别拿词典定义当借口卡死讨论</div>
+          <p class="rule-text">“公平”“歧视”“自主”这类重要概念本来就没有一条包打天下的必要充分条件，而是像家人长相一样靠局部特征重叠撑住。与其吵一下午精确定义，不如按当下要办的事划一条够用的临时边界。</p>
+        </li>
+        <li class="rule-item">
+          <div class="rule-head">底线三 · 答“是或否”之前，先查话外动作和坏问题</div>
+          <p class="rule-text">很多平静的陈述句其实是在借身份和场合暗中施压、越界拍板；更多吵不完的架，是问题本身偷偷塞了不存在的假前提，或者把“选哪套规矩更划算”伪装成了“谁掌握宇宙真相”。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>遇到争论的四步排查链</h2>
+      <div class="mantra">同词先问路，定义别死磕；拆完暗前提，再分算账还是定规矩。</div>
+      <div class="chain">
+        <div class="step">
+          <div class="step-dot">1</div>
+          <div class="step-title">先查词路和推理骨架<span class="step-code">D1 · D2</span></div>
+          <p class="step-desc">把嘴里共同的那个大词（比如“公平”“高质量”）拆成具体动作，看双方脑子里是不是两码事；再把顺耳的推演拆开，单独核验最关键的前提和量词顺序。</p>
+        </div>
+        <div class="step">
+          <div class="step-dot">2</div>
+          <div class="step-title">松开死定义，划临时边界<span class="step-code">D3</span></div>
+          <p class="step-desc">一旦有人拍桌喊“先把概念定义清楚再聊”，先辨别对方是真要可落地的护栏，还是拿完美定义当拖延冲突的挡箭牌。</p>
+        </div>
+        <div class="step">
+          <div class="step-dot">3</div>
+          <div class="step-title">剥掉字面，看说话人在干什么<span class="step-code">D4 · D7</span></div>
+          <p class="step-desc">面对听起来很客气的“客观数据提示”或“善意建议”，先问一句：这句话说完后，是在给我提供信息，还是在暗中命令、甩锅或越界替我做决定？</p>
+        </div>
+        <div class="step">
+          <div class="step-dot">4</div>
+          <div class="step-title">拆坏问题，分清场内算账还是场外选规矩<span class="step-code">D5 · D6</span></div>
+          <p class="step-desc">绝不顺着藏了假前提的问句直接答“是”或“不是”。先拆掉主语里不存在的预设，再挑明大家是在同一套规则里算对错，还是本来就在争该采用哪套规则。</p>
+        </div>
+      </div>
+      <div class="honest-note">
+        <strong>说句实在话：</strong>这四步排查变不出额外蛋糕，也拦不住有人靠权力硬掰。但它能让你在血压上来之前，一眼分清哪几层只是嘴上瞎吵，哪一层才是真得上桌谈代价的利益撞车——这比凭直觉跟着对骂强出一大截。
+      </div>
+    </section>
+
+    <section>
+      <h2>现实场景速查：遇到破事，先查哪 2 步</h2>
+      <div class="scenario-list">
+        <div class="scenario">
+          <p class="scenario-q">场景 1 · 开会都点头同意了，落地第三天吵成一团</p>
+          <ol class="scenario-steps">
+            <li><strong>查词路：</strong>把决议里最体面的那个大词拎出来，让各方用一句具体例子说明“做到什么样算达成”，伪共识当场显形。</li>
+            <li><strong>划临时线：</strong>别重新吵完美词典定义，只针对眼下这次交付，定出 2 到 3 条可执行、能定责的临时边界。</li>
+          </ol>
+        </div>
+        <div class="scenario">
+          <p class="scenario-q">场景 2 · 方案数据详实、逻辑极顺，心里发毛却插不上嘴</p>
+          <ol class="scenario-steps">
+            <li><strong>切开逻辑和真假：</strong>先不跟对方纠缠推导顺不顺，直接把撑起整份报告的那条最隐蔽大前提揪出来问：“这一条在现实里真的成立吗？”</li>
+            <li><strong>查量词和边界：</strong>留神“每个环节都达标，所以整体没问题”这类滑坡，核对局部指标汇总到全局时会不会互相锁死。</li>
+          </ol>
+        </div>
+        <div class="scenario">
+          <p class="scenario-q">场景 3 · 遇到客气施压，或者怎么答都吃亏的拷问</p>
+          <ol class="scenario-steps">
+            <li><strong>把话外动作挑明：</strong>遇到“我只是客观提醒你风险太大”，心里先分清建议和越界，必要时温和直接问一句：“这件事最后是我拍板负责，还是你来定？”</li>
+            <li><strong>拒绝窄范围接招：</strong>遇到“为什么不选那个唯一最优方案”，绝不顺着答“我们选了/没选”，直接退一步拆前提：“不存在唯一最优，咱们先把各自排第一的权重摊开。”</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>本周 7 期一句话回看</h2>
+      <div class="ep-table">
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D1</span>
+            <span class="ep-name">涵义与指称</span>
+            <span class="backbone-tag">后续核心骨干</span>
+          </div>
+          <p class="ep-one">同一个词指向同一件事，但双方理解路径不同，签字也能签出伪共识。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D2</span>
+            <span class="ep-name">形式有效性与量词顺序</span>
+          </div>
+          <p class="ep-one">推理顺畅不等于结论为真，前提假或量词顺序一倒，严密推演照样荒谬。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D3</span>
+            <span class="ep-name">家族相似与临时划界</span>
+            <span class="backbone-tag">后续核心骨干</span>
+          </div>
+          <p class="ep-one">重要概念大多没有完美必要充分条件，别死磕词典，按当下目的划临时边界。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D4</span>
+            <span class="ep-name">公共规则与言语行为</span>
+            <span class="backbone-tag">后续核心骨干</span>
+          </div>
+          <p class="ep-one">词义靠公共纠错不会乱套，但说话就是在办事，留神表面陈述暗中施压或推责。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D5</span>
+            <span class="ep-name">拆假前提与框架内外切割</span>
+          </div>
+          <p class="ep-one">吵一百年没结果的架，往往是主语偷塞了不存在的假前提，或把选规矩混成了争真相。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D6</span>
+            <span class="ep-name">争议四层排查实战</span>
+          </div>
+          <p class="ep-one">把前五天单练的招式拧成一条排查链，扔进算法绩效公平混战现场拆出真分歧。</p>
+        </div>
+        <div class="ep-row">
+          <div class="ep-top">
+            <span class="ep-code">M0-W1-D7</span>
+            <span class="ep-name">善意、干预与越界（周日压测）</span>
+          </div>
+          <p class="ep-one">串演全周工具拆解“滴水不漏的善意劝退话术”，直面戳破潜台词与守住自主权的真实代价。</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>下周去哪 &amp; 随时反馈</h2>
+      <div class="next-box">
+        <p><strong>下一站 M0-W2（哲学方法论自检）：</strong>清完日常语言的坑，马上轮到查哲学家自己——不做实验、不跑数据，光靠脑补编一个“电车”或“房间”故事，凭什么敢说能推翻科学定律？科学与哲学的边界到底划在哪？</p>
+        <p><strong>零欠债原则：</strong>忙季或出差漏听一两期，千万别背补课包袱。随时从最新一期或下周一空降回来接着听，漏掉的放库存有空再补，一点不耽误往后走。</p>
+        <p><strong>下周怎么走，回邮件 10 秒就能定（不回默认顺畅进下周）：</strong></p>
+        <div class="menu-grid">
+          <div class="menu-row"><span class="menu-key">A</span><span>这周听着顺畅，直接进 M0-W2</span></div>
+          <div class="menu-row"><span class="menu-key">B</span><span>这周有块地方没听透（顺嘴说哪集）→ 下周正文里找机会换例子补讲</span></div>
+          <div class="menu-row"><span class="menu-key">C</span><span>对某个话题特别手痒（顺嘴说主题）→ 安排加演 1 期或 1 周</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-nav">
+      <span class="muted-small">更新于 M0-W1 收官</span>
+      <a class="btn-link" href="../map.html">打开 28 周总地图 →</a>
+    </div>
+  </div>
+</body>
+</html>
