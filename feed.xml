@@ -7,7 +7,7 @@
     <link>https://andreleee.github.io/philo-v3-feed/</link>
     <atom:link href="https://andreleee.github.io/philo-v3-feed/feed.xml" rel="self" type="application/rss+xml" />
     <language>zh-cn</language>
-    <description>单核深潜、零报菜名、防过时的长期哲学筑基体系。每日 35–50 分钟，全量收录 28 周弹性筑基课纲（含政治哲学零删减），原生支持 Apple Podcasts 章节导航与 CarPlay 无缝收听。</description>
+    <description>单核深潜、零报菜名、防过时的长期哲学筑基体系。每日 30–50 分钟，全量收录 28 周弹性筑基课纲（含政治哲学零删减），原生支持 Apple Podcasts 章节导航与 CarPlay 无缝收听。</description>
     <itunes:author>Andre · 哲学体系 4.0</itunes:author>
     <itunes:summary>哲学体系 4.0 全量私享播客源（单核深潜，含全部模块无删减）。</itunes:summary>
     <itunes:owner>
@@ -20,7 +20,37 @@
     </itunes:category>
     <itunes:explicit>false</itunes:explicit>
     <itunes:block>yes</itunes:block>
-    <lastBuildDate>Fri, 01 Jan 2027 14:15:37 +0800</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 23:43:09 +0800</lastBuildDate>
+    <item>
+      <title>防过时拆解术：拆开一座三百年前的思想大楼</title>
+      <description>【坐标】M0 元协议：语言、概念与推理边界 · 第2周（6/7）｜本周问题：清完日常语言的坑之后，哲学家自己靠脑补做实验、拆概念和划界的方法到底靠不靠谱？它和科学怎么分工？
+【衔接】承接 M0-W1-D2 / M0-W2-D2 / M0-W2-D5 → 划清了科学和哲学的边界后，接下来二十六周要面对大量几百年前的思想家——怎么一眼分辨经典里哪块砖早被现代科学证伪、哪根承重梁今天照样能打？
+
+翻开几百年前的经典，看到“脑中小隔间”“微细气体”这类早被现代科学淘汰的猜想，该不该直接整本扔掉？反过来，面对铁证摆在眼前，我们又能不能为了护住旧观念去篡改最基本的逻辑底线？这一集专门教你拆解任何旧理论或权威发言，分清哪块砖早被新证据砸碎、哪根承重梁今天照样能打。
+
+【概念与源头】
+知识之网与修改代价｜威拉德·奎因｜面对新证据冲突时，优先改动外围的旧观察事实，尽量不动摇靠中心的常识与规律
+逻辑底线与本质约束｜索尔·克里普克｜不矛盾律等语言与逻辑地板不能拿去跟新证据做交易，动了它连谈论“代价”的资格都没了
+
+【今日小考题】
+古人说心想事成是因为心脏在思考，这话哪块该拆、哪块能留？</description>
+      <itunes:summary>【坐标】M0 元协议：语言、概念与推理边界 · 第2周（6/7）｜本周问题：清完日常语言的坑之后，哲学家自己靠脑补做实验、拆概念和划界的方法到底靠不靠谱？它和科学怎么分工？
+【衔接】承接 M0-W1-D2 / M0-W2-D2 / M0-W2-D5 → 划清了科学和哲学的边界后，接下来二十六周要面对大量几百年前的思想家——怎么一眼分辨经典里哪块砖早被现代科学证伪、哪根承重梁今天照样能打？
+
+翻开几百年前的经典，看到“脑中小隔间”“微细气体”这类早被现代科学淘汰的猜想，该不该直接整本扔掉？反过来，面对铁证摆在眼前，我们又能不能为了护住旧观念去篡改最基本的逻辑底线？这一集专门教你拆解任何旧理论或权威发言，分清哪块砖早被新证据砸碎、哪根承重梁今天照样能打。
+
+【概念与源头】
+知识之网与修改代价｜威拉德·奎因｜面对新证据冲突时，优先改动外围的旧观察事实，尽量不动摇靠中心的常识与规律
+逻辑底线与本质约束｜索尔·克里普克｜不矛盾律等语言与逻辑地板不能拿去跟新证据做交易，动了它连谈论“代价”的资格都没了
+
+【今日小考题】
+古人说心想事成是因为心脏在思考，这话哪块该拆、哪块能留？</itunes:summary>
+      <enclosure url="https://github.com/Andreleee/philo-v3-feed/releases/download/audio-v3/2027-01-01_M0-W2-D6.mp3" length="26183656" type="audio/mpeg" />
+      <guid isPermaLink="false">philo-v3-2027-01-01_M0-W2-D6</guid>
+      <pubDate>Fri, 01 Jan 2027 23:43:09 +0800</pubDate>
+      <itunes:duration>36:22</itunes:duration>
+      <itunes:explicit>false</itunes:explicit>
+    </item>
     <item>
       <title>哲学的硬边界：科学能回答的，和科学永远拍不了板的</title>
       <description>【坐标】M0 元协议：语言、概念与推理边界 · 第2周（5/7）｜本周问题：清完日常语言的坑之后，哲学家自己靠脑补做实验、拆概念和划界的方法到底靠不靠谱？它和科学怎么分工？
